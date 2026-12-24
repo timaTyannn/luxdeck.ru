@@ -48,7 +48,13 @@
   // most of the time the way is short: words that flash for a moment would only be in the way
   const seen = setTimeout(() => main.classList.add("seen"), 700);
 
+  // Only Safari (and every browser on an iPhone or iPad) may look first whether the computer answers. The others ask
+  // «may this page look for devices in your network?» or refuse when the computer is in the visitor's own Tailscale:
+  // there the way is taken at once.
+  const looks = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
+
   async function go() {
+    if (!looks) return location.replace(there);
     const stop = new AbortController();
     const late = setTimeout(() => stop.abort(), 25000);
     try {
