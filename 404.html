@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0b">
+<title>LuxDeck</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='1.5'%3E%3Cpath d='M0 0h24v24H0z' fill='%230b0b0b'/%3E%3Cpath d='M5.5 3.75H22.25V16' stroke='%238c867e'/%3E%3Cpath d='M1.75 7.25H18.5V20.25H1.75Z' stroke='%23ede8e1'/%3E%3Cpath d='M10.1 9.6c.25 2.4 1.75 3.9 4.15 4.15-2.4.25-3.9 1.75-4.15 4.15-.25-2.4-1.75-3.9-4.15-4.15 2.4-.25 3.9-1.75 4.15-4.15Z' fill='%23e09d69'/%3E%3C/svg%3E">
+<noscript><meta http-equiv="refresh" content="0; url=https://lux.tailf669cc.ts.net/"></noscript>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 32px; background: #0b0b0b; color: #ede8e1; font: 400 16px/24px "Segoe UI", -apple-system, "Roboto", sans-serif }
+  main { width: 100%; max-width: 420px; opacity: 0; transition: opacity .3s }
+  main.seen { opacity: 1 }
+  svg { display: block; width: 44px; height: 44px }
+  h1 { margin-top: 28px; font-size: 26px; line-height: 32px; font-weight: 600 }
+  p { margin-top: 12px; color: #a8a196 }
+  i { display: block; height: 2px; margin-top: 28px; background: #2e2c29; overflow: hidden }
+  i::after { content: ""; display: block; width: 30%; height: 100%; background: #e09d69; animation: go 1.4s ease-in-out infinite alternate }
+  @keyframes go { from { transform: translateX(0) } to { transform: translateX(234%) } }
+  a { display: inline-block; margin-top: 28px; padding: 11px 18px 13px; border: 1px solid #4a4743; color: #ede8e1; text-decoration: none }
+  a:hover { border-color: #8c867e }
+  a:focus-visible { outline: 1px solid #ede8e1; outline-offset: 2px }
+  [hidden] { display: none }
+  @media (prefers-reduced-motion: reduce) { i::after { animation: none } }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true">
+    <path d="M5.5 3.75H22.25V16" stroke="#8c867e"/>
+    <path d="M1.75 7.25H18.5V20.25H1.75Z" stroke="#ede8e1"/>
+    <path d="M10.1 9.6c.25 2.4 1.75 3.9 4.15 4.15-2.4.25-3.9 1.75-4.15 4.15-.25-2.4-1.75-3.9-4.15-4.15 2.4-.25 3.9-1.75 4.15-4.15Z" fill="#e09d69"/>
+  </svg>
+  <h1 role="status">Открываю LuxDeck</h1>
+  <p></p>
+  <i></i>
+  <a hidden>Открыть всё равно</a>
+</main>
+<script>
+  // The site lives on a computer at home. This page only leads there, and says so in words when that computer is silent.
+  const HOME = "https://lux.tailf669cc.ts.net";
+  const there = HOME + location.pathname + location.search + location.hash;
+  const [main, title, line, link] = ["main", "h1", "p", "a"].map((q) => document.querySelector(q));
+  link.href = there;
+  // most of the time the way is short: words that flash for a moment would only be in the way
+  const seen = setTimeout(() => main.classList.add("seen"), 700);
+
+  async function go() {
+    const stop = new AbortController();
+    const late = setTimeout(() => stop.abort(), 25000);
+    try {
+      await fetch(HOME + "/", { mode: "no-cors", cache: "no-store", signal: stop.signal });
+      clearTimeout(seen);
+      location.replace(there);
+    } catch {
+      title.textContent = "Компьютер не отвечает";
+      line.textContent = "Включи его и открой LuxDeck. Эта страница откроет сайт сама. Если включён VPN, попробуй его выключить.";
+      link.hidden = false;
+      main.classList.add("seen");
+      setTimeout(go, 4000);
+    } finally {
+      clearTimeout(late);
+    }
+  }
+  go();
+</script>
+</body>
+</html>
